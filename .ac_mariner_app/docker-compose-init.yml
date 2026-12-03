@@ -6,9 +6,9 @@ services:
       build:
         args:
           - "PROJ_NAME=mariner_app"
-          - "DOCKER_PATH=./mariner_app/.ac_mariner_app/docker"
+          - "DOCKER_PATH=./mariner-app/.ac_mariner_app/docker"
         context: ../..
-        dockerfile: ./mariner_app/.ac_mariner_app/Dockerfile
+        dockerfile: ./mariner-app/.ac_mariner_app/Dockerfile
       command: create_project
       volumes:
         - ../..:/web_root

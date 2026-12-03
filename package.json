@@ -18,10 +18,10 @@
         "vitest": "vitest --run --coverage"
     },
     "dependencies": {
-        "arches": "archesproject/arches#stable/7.6.22"
+        "arches": "archesproject/arches#stable/7.6.28"
     },
     "devDependencies": {
-        "arches-dev-dependencies": "archesproject/arches-dev-dependencies#stable/7.6.22"
+        "arches-dev-dependencies": "archesproject/arches-dev-dependencies#stable/7.6.28"
     },
     "nodeModulesPaths": {
     },
