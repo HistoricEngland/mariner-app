@@ -1,4 +1,4 @@
-FROM python:3.12-bookworm
+FROM python:3.11.8
 USER root
 
 ## Build Args
@@ -16,7 +16,7 @@ ENV DATA_ROOT=${APP_ROOT}_data
 ENV ARCHES_ROOT=${WEB_ROOT}/arches
 ENV WHEELS=/wheels
 ENV PYTHONUNBUFFERED=1
-ENV NODE_VERSION 20.14.0
+ENV NODE_VERSION 26.13.1
 
 RUN apt-get update && apt-get install -y make software-properties-common
 
