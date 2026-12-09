@@ -1,18 +1,18 @@
 
 services:
-    marinerapp:
-      container_name: marinerapp
-      image: he/mariner_app:dev_build
+    mariner-app-83188:
+      container_name: mariner-app-83188
+      image: he/mariner-app-83188:dev_build
       build:
         args:
           - "PROJ_NAME=mariner_app"
-          - "DOCKER_PATH=./mariner_app/.ac_mariner_app/docker"
+          - "DOCKER_PATH=./mariner-app/.ac_mariner_app/docker"
         context: ../..
-        dockerfile: ./mariner_app/.ac_mariner_app/Dockerfile
+        dockerfile: ./mariner-app/.ac_mariner_app/Dockerfile
       command: run_arches
       volumes:
         - ../../arches:/web_root/arches
-        - ../../mariner_app:/web_root/mariner_app
+        - ../../mariner-app:/web_root/mariner_app
         - ./docker:/web_root/docker
         - ../../mariner_app-package:/web_root/mariner_app_package
         - ../../mariner_app-data:/web_root/mariner_app_data
@@ -36,7 +36,7 @@ services:
     #  command: ["bash"]
     #  volumes:
     #    - ../../arches:/web_root/arches
-    #    - ../../mariner_app:/web_root/mariner_app
+    #    - ../../mariner-app:/web_root/mariner_app
     #    - ./docker:/web_root/docker
     #    - ../../mariner_app-package:/web_root/mariner_app_package
     #    - ../../mariner_app-data:/web_root/mariner_app_data
@@ -49,44 +49,44 @@ services:
     #  stdin_open: true
     #  tty: true
 
-    marinerapp-livereload:
+    mariner-app-83188-livereload:
       profiles:
         - livereload
-      container_name: marinerapp-livereload
-      image: he/mariner_app:dev_build
+      container_name: mariner-app-83188-livereload
+      image: he/mariner-app-83188:dev_build
       command: run_livereload
       volumes:
         - ../../arches:/web_root/arches
-        - ../../mariner_app:/web_root/mariner_app
+        - ../../mariner-app:/web_root/mariner_app
       env_file:
         - ./docker/env_file.env
       ports:
         - 35729:35729      
       depends_on:
-          - marinerapp
+          - mariner-app-83188
       stdin_open: true
       tty: true
     
-    marinerapp-webpack:
-      container_name: marinerapp-webpack
-      image: he/mariner_app:dev_build
+    mariner-app-83188-webpack:
+      container_name: mariner-app-83188-webpack
+      image: he/mariner-app-83188:dev_build
       command: run_webpack
       volumes:
         - ../../arches:/web_root/arches
-        - ../../mariner_app:/web_root/mariner_app
+        - ../../mariner-app:/web_root/mariner_app
       env_file:
         - ./docker/env_file.env
       ports:
         - 8028:8021
       depends_on:
-          - marinerapp
+          - mariner-app-83188
       stdin_open: true
       tty: true
 
 networks:
   default:
     external: true
-    name: marinerapp-network
+    name: mariner-app-network-83188
 
 volumes:
     arches-log:

@@ -1,32 +1,32 @@
 
 services:
-    nginx-marinerapp:
-      container_name: nginx-marinerapp
+    nginx-mariner-app-83188:
+      container_name: nginx-mariner-app-83188
       image: nginx:latest
       ports:
         - "8080:80"
       volumes:
         - ./docker/nginx-config/default.conf:/etc/nginx/conf.d/default.conf
       networks:
-        - marinerapp-network
+        - mariner-app-network-83188
 
-    db-marinerapp:
-      container_name: db-marinerapp
+    db-mariner-app-83188:
+      container_name: db-mariner-app-83188
       image: postgis/postgis:14-3.2
       volumes:
-        - ../../mariner_app-postgres-data:/var/lib/postgresql/data
-        - ../../mariner_app-postgres-log:/var/log/postgresql
+        - ../../mariner-app-postgres-data:/var/lib/postgresql/data
+        - ../../mariner-app-postgres-log:/var/log/postgresql
         - ./docker/init-unix.sql:/docker-entrypoint-initdb.d/init.sql # to set up the DB template
       ports:
         - '5433:5432'
       env_file: 
         - ./docker/env_file.env
       networks:
-        - marinerapp-network
+        - mariner-app-network-83188
 
-    elastic-bindmount-init-marinerapp:
+    elastic-bindmount-init-mariner-app:
       image: alpine
-      container_name: elastic-bindmount-init-marinerapp
+      container_name: elastic-bindmount-init-mariner-app-83188
       restart: "no"
       entrypoint: |
         /bin/sh -c "chown 1000:1000 /esBindMount"
@@ -34,24 +34,24 @@ services:
         - ../../mariner_app-elasticsearch-data:/esBindMount
 
 
-    elasticsearch-marinerapp:
-      container_name: elasticsearch-marinerapp
+    elasticsearch-mariner-app-83188:
+      container_name: elasticsearch-mariner-app-83188
       image: elasticsearch:8.5.0
       volumes:
         #- ../../elasticsearch_data_mariner_app:/usr/share/elasticsearch/data
-        - ../../mariner_app-elasticsearch-data:/usr/share/elasticsearch/data
+        - ../../mariner-app-elasticsearch-data:/usr/share/elasticsearch/data
       ports:
         - "9201:9200"
         - "9301:9300"
       env_file: 
         - ./docker/env_file.env
       networks:
-        - marinerapp-network
+        - mariner-app-network-83188
       depends_on:
-        - elastic-bindmount-init-marinerapp
+        - elastic-bindmount-init-mariner-app-83188
 
-    rabbitmq-marinerapp:
-      container_name: rabbitmq-marinerapp
+    rabbitmq-mariner-app-83188:
+      container_name: rabbitmq-mariner-app-83188
       image: rabbitmq:3.8-management
       hostname: my-rabbit
       volumes:
@@ -61,40 +61,40 @@ services:
         - 5673:5672
         - 15673:15672
       networks:
-        - marinerapp-network
+        - mariner-app-network-83188
 
-    #pg-feat-marinerapp:
-    #  container_name: pg-feat-marinerapp
+    #pg-feat-mariner-app-83188:
+    #  container_name: pg-feat-mariner-app-83188
     #  image: pramsey/pg_featureserv
     #  volumes:
     #    - ../../pg_featureserv_config_mariner_app:/config
     #  environment:
-    #    - DATABASE_URL=postgresql://arches_spatial_views:arches_spatial_views@db-marinerapp:5432/mariner_app
+    #    - DATABASE_URL=postgresql://arches_spatial_views:arches_spatial_views@db-mariner-app-83188:5432/mariner_app
     #  ports:
     #    - 9000:9000
     #  networks:
-    #    - marinerapp-network
+    #    - mariner-app-network-83188
     #  depends_on:
-    #    - db-marinerapp
+    #    - db-mariner-app-83188
     
-    #pg-tile-marinerapp:
-    #  container_name: pg-tile-marinerapp
+    #pg-tile-mariner-app-83188:
+    #  container_name: pg-tile-mariner-app-83188
     #  image: pramsey/pg_tileserv
     #  volumes:
     #    - ../../pg_tileserv_config_mariner_app:/config
     #  environment:
-    #    - DATABASE_URL=postgresql://arches_spatial_views:arches_spatial_views@db-marinerapp:5432/mariner_app
+    #    - DATABASE_URL=postgresql://arches_spatial_views:arches_spatial_views@db-mariner-app-83188:5432/mariner_app
     #  ports:
     #    - 7800:7800
     #  networks:
-    #    - marinerapp-network
+    #    - mariner-app-network-83188
     #  depends_on:
-    #    - db-marinerapp
+    #    - db-mariner-app-83188
 
 
 networks:
-  marinerapp-network:
-    name: marinerapp-network
+  mariner-app-network-83188:
+    name: mariner-app-network-83188
     driver: bridge
 
 volumes:
