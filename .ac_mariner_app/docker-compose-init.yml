@@ -1,7 +1,7 @@
 
 services:
-    marinerapp:
-      container_name: marinerapp
+    mariner-app-83188:
+      container_name: mariner-app-83188
       image: he/mariner_app:dev_build
       build:
         args:

@@ -215,7 +215,7 @@ run_webpack() {
 	echo ""
 	cd ${APP_FOLDER}
     echo "Running Webpack"
-	exec sh -c "wait-for-it marinerapp:${DJANGO_PORT} -t 1200 && cd /web_root/mariner_app && npm install && npm start"
+	exec sh -c "wait-for-it ${PUBLIC_SERVER_PROJECT_NAME}:${DJANGO_PORT} -t 1200 && cd ${APP_FOLDER} && npm install && npm start"
 }
 
 ### Starting point ###
